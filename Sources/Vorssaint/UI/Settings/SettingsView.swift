@@ -53,6 +53,7 @@ private final class SettingsDirectoryCache {
 /// Settings window with named tools in the sidebar. The detail keeps each
 /// tool's existing settings and section anchor.
 struct SettingsView: View {
+    @State private var mediaHost = MediaWorkspaceHost()
     @ObservedObject private var l10n = L10n.shared
     @ObservedObject private var router = SettingsRouter.shared
     @ObservedObject private var features = FeatureRuntime.shared
@@ -66,7 +67,7 @@ struct SettingsView: View {
     @State private var navigationFromSidebar = false
     /// The row just picked in the sidebar, until the router has taken it.
     @State private var sidebarPick: SettingsSidebarItem.ID?
-    @State private var columnVisibility = NavigationSplitViewVisibility.all
+    @State private var sidebarShown = true
     @FocusState private var sidebarSearchFocused: Bool
 
     private struct SearchResultsSnapshot: Equatable {
@@ -148,31 +149,22 @@ struct SettingsView: View {
                     isAvailable: { features.isAvailable($0) }))
         }()
 
-        NavigationSplitView(columnVisibility: $columnVisibility) {
-            sidebar(searchResults: searchResults)
-                .navigationSplitViewColumnWidth(min: 198, ideal: 210, max: 240)
-        } detail: {
-            // NavigationSplitView's detail slot sometimes queries its content
-            // for an unconstrained ideal size (settling the divider, or on a
-            // page switch). `List` answers that with its full content height
-            // rather than a viewport size the way `ScrollView` does, and
-            // `.frame(maxHeight: .infinity)` only bounds a size it is given,
-            // not one it is asked to report - so a few hundred rows (Kill
-            // Process) grew the whole window. `GeometryReader` reports the
-            // real space it was actually given for normal layout, and ~zero
-            // when asked for an unconstrained ideal size, breaking the chain.
+        HSplitView {
+            if sidebarShown {
+                sidebar(searchResults: searchResults)
+                    .frame(minWidth: 198, idealWidth: 210, maxWidth: 240)
+                    .localizedLayoutDirection()
+            }
             GeometryReader { geometry in
                 detail
                     .settingsSectionFocus(for: router.page)
                     .frame(width: geometry.size.width, height: geometry.size.height, alignment: .top)
+                    .localizedLayoutDirection()
             }
+            .frame(minWidth: 480)
         }
-        .navigationSplitViewStyle(.balanced)
+        .environment(\.layoutDirection, .leftToRight)
         .toolbar {
-            // SwiftUI adds its sidebar button only to windows it creates, and
-            // this one is AppKit's. Without it, a sidebar dragged shut could
-            // only be dragged back from a one-point strip at the window's
-            // edge, and a full-screen window could only peek at it.
             ToolbarItem(placement: .navigation) {
                 let strings = SettingsNavigationStrings.localized(l10n.language)
                 let title = sidebarShown ? strings.hideSidebar : strings.showSidebar
@@ -225,54 +217,22 @@ struct SettingsView: View {
         }
     }
 
-    /// macOS 27 backs the pinned sidebar search field with a hard top scroll
-    /// edge, so rows fade out cleanly under it. On macOS 26 that effect does
-    /// not render inside split-view sidebars and the pinned field has no
-    /// backing of its own, so rows slid legibly across the placeholder
-    /// (issues #183, #254); there the field lives on a fixed header above the
-    /// list, where rows can never reach it. Earlier systems keep the classic
-    /// opaque sidebar chrome.
-    @ViewBuilder
     private func sidebar(searchResults: SearchResultsSnapshot) -> some View {
-#if compiler(>=6.2)
-        if #available(macOS 27, *) {
+        VStack(spacing: 0) {
+            SidebarSearchField(query: $searchQuery, isFocused: $sidebarSearchFocused)
             sidebarList(searchResults: searchResults)
-                .searchable(text: $searchQuery,
-                            placement: .sidebar,
-                            prompt: l10n.s.settingsSearchPlaceholder)
-                .scrollEdgeEffectStyle(.hard, for: .top)
-        } else if #available(macOS 26, *) {
-            VStack(spacing: 0) {
-                SidebarSearchField(query: $searchQuery, isFocused: $sidebarSearchFocused)
-                sidebarList(searchResults: searchResults)
-            }
-        } else {
-            sidebarList(searchResults: searchResults)
-                .searchable(text: $searchQuery,
-                            placement: .sidebar,
-                            prompt: l10n.s.settingsSearchPlaceholder)
         }
-#else
-        sidebarList(searchResults: searchResults)
-            .searchable(text: $searchQuery,
-                        placement: .sidebar,
-                        prompt: l10n.s.settingsSearchPlaceholder)
-#endif
     }
 
     private var hasSearchQuery: Bool {
         !searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    /// A sidebar dragged shut reports `.detailOnly` here as well.
-    private var sidebarShown: Bool { columnVisibility != .detailOnly }
-
     private func toggleSidebar() {
-        let next: NavigationSplitViewVisibility = sidebarShown ? .detailOnly : .all
         if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
-            columnVisibility = next
+            sidebarShown.toggle()
         } else {
-            withAnimation { columnVisibility = next }
+            withAnimation { sidebarShown.toggle() }
         }
     }
 
@@ -608,7 +568,7 @@ struct SettingsView: View {
         case .cleaner: CleanerSettings()
         case .homebrew: HomebrewSettings()
         case .appUpdates: AppUpdatesSettings()
-        case .media: MediaSettings()
+        case .media: MediaSettings(host: mediaHost)
         case .clipboard: ClipboardSettings()
         case .quickTools: QuickToolsSettings()
         case .screenshot: ScreenCaptureSettings()
