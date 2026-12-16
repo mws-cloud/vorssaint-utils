@@ -1544,7 +1544,7 @@ private struct CommandBarMascot: View {
             .accessibilityHidden(true)
             // Its eyes go along what is typed, and come back once typing stops.
             .onChange(of: service.query) { _, query in
-                cue = .look(NotchMascotSupport.readingGaze(for: query))
+                cue = .look(NotchMascotSupport.readingGaze(for: query, mirrored: L10n.shared.language.isRTL))
                 cueID += 1
             }
             // After the look, so results arriving with a keystroke win.

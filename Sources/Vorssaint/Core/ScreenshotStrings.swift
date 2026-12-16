@@ -3555,7 +3555,7 @@ extension ScreenshotFeatureStrings {
         hintCancel: "Esc מבטל",
         hintRepeat: "R חוזר על האזור האחרון",
         freezeToggle: "הקפא את המסך בזמן הבחירה",
-        freezeCaption: "התמונה עוצרת בזמן שאתה בוחר אזור, כך ששום דבר לא זז או משתנה במהלך הבחירה.",
+        freezeCaption: "גרור כדי לצלם אזור מהתמונה הקפואה. לחץ כדי לצלם חלון בזמן אמת.",
         folderLabel: "שמור ב",
         folderChoose: "בחר…",
         subfolderLabel: "תבנית תת-תיקייה",

@@ -1679,8 +1679,8 @@ extension NotchAgentStrings {
 
     static let he = NotchAgentStrings(
         title: "סוכני AI",
-        hubDescription: "עקוב אחרי מגבלות המסלול, האסימונים, שווי ה-API והעבודה המתבצעת של Claude, Codex, OpenCode ו-GitHub Copilot ב-Dynamic Island.",
-        settingsDescription: "קורא את השימוש ש-Claude Code, Codex, OpenCode ו-GitHub Copilot רושמים ב-Mac הזה ואת מגבלות המסלול שאפליקציית Claude שומרת. הנחיות, תשובות וקבצים לעולם לא נשמרים, והשימוש שלך לעולם לא עוזב את ה-Mac שלך.",
+        hubDescription: "עקוב אחרי מגבלות המסלול, האסימונים, שווי ה־API והעבודה המתבצעת של Claude, Codex, OpenCode, GitHub Copilot ו־Cursor ב־Dynamic Island.",
+        settingsDescription: "קורא את נתוני השימוש ש־Claude Code, Codex, OpenCode, GitHub Copilot ו־Cursor שומרים ב־Mac הזה, ואת מגבלות המסלול של אפליקציית Claude. הנחיות, תשובות וקבצים אינם נשמרים, ונתוני השימוש נשארים ב־Mac שלך.",
         restingTitle: "מגבלות AI",
         limitsCard: "מגבלות",
         spendCard: "הוצאות",
@@ -1706,7 +1706,7 @@ extension NotchAgentStrings {
         planMultipleFormat: "פי %1$@ מהמחיר של %2$@",
         idle: "לא פעיל",
         noActivity: "אין פעילות בתקופה הזו",
-        empty: "עדיין אין שימוש של Claude Code, Codex, OpenCode או GitHub Copilot. הוא יופיע כאן ברגע שאחד מהם יעבוד ב-Mac הזה.",
+        empty: "עדיין אין נתוני שימוש מ־Claude Code, Codex, OpenCode, GitHub Copilot או Cursor. הם יופיעו כאן כשאחד מהם יפעל ב־Mac הזה.",
         loading: "קורא את השימוש…",
         noCards: "בחר מה העמוד הזה מציג בהגדרות של Dynamic Island.",
         partialCostNote: "אם חסרים נתוני אסימונים או מחירי מודלים, חישוב העלות עשוי להיות חלקי. הסכום המוצג הוא אומדן מינימלי. מקף מציין שהעלות אינה ידועה.",

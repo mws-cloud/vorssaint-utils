@@ -25,6 +25,7 @@ enum NotchMascotTests {
         activityTrackContracts(suite)
         reactionContracts(suite)
         sideContracts(suite)
+        noticeBridgeContracts(suite)
         commandBarContracts(suite)
         dropletContracts(suite)
         calendarContracts(suite)
@@ -745,6 +746,16 @@ enum NotchMascotTests {
                      "on the right a lap leaves its place and comes back to it")
     }
 
+    private static func noticeBridgeContracts(_ suite: TestSuite) {
+        let geometry = NotchGeometry(screen: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                     safeAreaTop: 32, cameraWidth: 180)
+        let notice = NotchNotice(event: .track, title: "Song", detail: "Artist", symbol: "music.note")
+        let left = notice.mascotOffset(in: geometry, mirrored: false)
+        let right = notice.mascotOffset(in: geometry, mirrored: true)
+        suite.expect(left < 0 && right == -left,
+                     "the notice bridge uses the same physical side as the mirrored notice")
+    }
+
     private static func commandBarContracts(_ suite: TestSuite) {
         suite.expect(NotchMascotSupport.commandBarMood(query: " ", hasResults: false, searching: true) == .idle,
                      "an empty field leaves the face at rest")
@@ -765,6 +776,12 @@ enum NotchMascotTests {
         let short = NotchMascotSupport.readingGaze(for: "f"), long = NotchMascotSupport.readingGaze(for: String(repeating: "f", count: 60))
         suite.expect((short?.x ?? 0) >= 0.06 && (long?.x ?? 0) > (short?.x ?? 0) && (long?.x ?? 1) <= 0.12,
                      "its eyes go along the text beside it, further as it grows, and stay on its face")
+        let rtlShort = NotchMascotSupport.readingGaze(for: "א", mirrored: true)
+        let rtlLong = NotchMascotSupport.readingGaze(for: String(repeating: "א", count: 60), mirrored: true)
+        suite.expect((rtlLong?.x ?? 0) < (rtlShort?.x ?? 0) && (rtlShort?.x ?? 0) < 0
+                     && rtlLong?.y == long?.y
+                     && NotchMascotSupport.readingGaze(for: "", mirrored: true) == nil,
+                     "in a mirrored field its eyes follow Hebrew text to the left")
         let ahead = NotchMascotSupport.pointerGaze(from: CGPoint(x: 26, y: 16), to: CGPoint(x: 26, y: 16), size: 20)
         let right = NotchMascotSupport.pointerGaze(from: CGPoint(x: 26, y: 16), to: CGPoint(x: 400, y: 16), size: 20)
         let left = NotchMascotSupport.pointerGaze(from: CGPoint(x: 26, y: 16), to: CGPoint(x: 0, y: 30), size: 20)
