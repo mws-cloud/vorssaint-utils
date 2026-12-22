@@ -2,7 +2,7 @@
 "NSAppleEventsUsageDescription" = "Vorssaint משתמש ב״פעולות אוטומטיות״ כדי להעביר קבצים, לשלוח פריטים לפח, לפתוח פקודות שביקשת ולשלוט בניגון באפליקציות המדיה שלך.";
 
 /* macOS Screen & System Audio Recording permission prompt. */
-"NSAudioCaptureUsageDescription" = "Vorssaint משתמש באודיו של כל אפליקציה כדי להתאים את עוצמת הקול שלה במיקסר, להזיז את פסי המוזיקה של Dynamic Island ולכלול את הצליל של ה-Mac בהקלטות המסך שאתה מתחיל. שום דבר לא עוזב את ה-Mac שלך.";
+"NSAudioCaptureUsageDescription" = "Vorssaint משתמש בשמע של כל אפליקציה כדי לשלוט בעוצמתה במיקסר ולהניע את פסי המוזיקה של Dynamic Island. אתה בוחר אם לכלול את שמע ה־Mac בהקלטה, לנגן דרך AirPlay או לשתף את ההקלטות.";
 
 /* macOS Bluetooth permission prompt. */
 "NSBluetoothAlwaysUsageDescription" = "Vorssaint משתמש ב-Bluetooth רק כדי לקרוא את רמת הסוללה של התקנים מחוברים. שום דבר לא עוזב את ה-Mac שלך.";
